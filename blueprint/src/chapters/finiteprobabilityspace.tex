@@ -1,0 +1,78 @@
+\chapter{Finite Probability Spaces}\label{ch:FiniteProbabilitySpaces}
+
+An \emph{experiment} in probability theory is understood as a procedure or process with undetermined outcomes. Each time the experiment is performed, one of many possible outcomes may occur, but the exact result is not known in advance.
+
+We begin with the case where the sample space $\Omega$ has only finitely many outcomes. This lets us state the basic definitions of probability theory using only an algebra of subsets, without yet needing the σ-algebra machinery required for infinite sample spaces (Chapter~\ref{ch:ProbabilitySpaces}).
+
+\begin{definition}[Sample space]\label{def:SampleSpace}
+  \lean{Probability.SampleSpace}
+  \leanok{}
+  The \emph{sample space} $\Omega$ of an experiment is the set of all possible outcomes.
+\end{definition}
+
+\begin{definition}[Event]\label{def:Event}
+  \lean{Probability.Event}
+  \leanok{}
+  An \emph{event} is any subset of the sample space $\Omega$.
+  In other words, an event is a collection of possible outcomes of the experiment.
+\end{definition}
+
+\begin{definition}[Event space]\label{def:EventSpace}
+  \lean{Probability.IsEventSpace}
+  \leanok{}
+  A collection $\mathcal{F}$ of events of $\Omega$ is an \emph{event space} if:
+  \begin{itemize}
+    \item $\emptyset \in \mathcal{F}$,
+    \item if $A \in \mathcal{F}$ then $\Omega \setminus A \in \mathcal{F}$,
+    \item if $A, B \in \mathcal{F}$ then $A \cup B \in \mathcal{F}$.
+  \end{itemize}
+\end{definition}
+
+\begin{definition}[Atomic event]\label{def:AtomicEvent}
+  \lean{Probability.IsAtomicEvent}
+  \leanok{}
+  \uses{def:EventSpace}
+  An event $A \in \mathcal{F}$ is \emph{atomic} if $A \neq \emptyset$ and no other nonempty event of $\mathcal{F}$ is a proper subset of it: for every $B \in \mathcal{F}$ with $B \subsetneq A$, $B = \emptyset$.
+\end{definition}
+
+\begin{definition}[Atomic generator]\label{def:AtomicGenerator}
+  \lean{Probability.IsAtomicGenerator}
+  \leanok{}
+  \uses{def:EventSpace, def:AtomicEvent}
+  A set $\mathcal{G} \subseteq \mathcal{F}$ of events is an \emph{atomic generator} of the event space $\mathcal{F}$ if $\mathcal{G}$ is a partition of $\Omega$ and every event in $\mathcal{G}$ is atomic.
+\end{definition}
+
+\begin{theorem}[Every event is a union of atoms]\label{thm:AtomicGeneratorUnion}
+  \lean{Probability.IsAtomicGenerator.eq_sUnion}
+  \leanok{}
+  \uses{def:EventSpace, def:AtomicGenerator}
+  Let $\mathcal{F}$ be an event space with atomic generator $\mathcal{G}$. Then every event $A \in \mathcal{F}$ is the union of the events of $\mathcal{G}$ that it contains:
+  \[
+    A = \bigcup \{ B \in \mathcal{G} : B \subseteq A \}.
+  \]
+\end{theorem}
+
+\begin{proof}
+  Write $S = \{ B \in \mathcal{G} : B \subseteq A \}$. The inclusion $\bigcup S \subseteq A$ is immediate, since every $B \in S$ satisfies $B \subseteq A$.
+
+  For the reverse inclusion, let $\omega \in A$. Since $\mathcal{G}$ is a partition of $\Omega$, there is a (unique) $B \in \mathcal{G}$ with $\omega \in B$. We show $B \subseteq A$, which gives $B \in S$ and hence $\omega \in B \subseteq \bigcup S$.
+
+  Since $\mathcal{F}$ is an event space, it is closed under complements and unions, hence also under intersections by De Morgan's laws, so $B \cap A \in \mathcal{F}$. Clearly $B \cap A \subseteq B$. If this inclusion were proper, atomicity of $B$ would force $B \cap A = \emptyset$; but $\omega \in B \cap A$ since $\omega \in B$ and $\omega \in A$, a contradiction. Hence $B \cap A = B$, i.e.\ $B \subseteq A$, as required.
+\end{proof}
+
+\begin{definition}[Probability measure]\label{def:ProbabilityMeasure}
+  \lean{Probability.IsProbabilityMeasure}
+  \leanok{}
+  A \emph{probability measure} $\mathbb{P}$ on an event space $\mathcal{F}$ is a function $\mathbb{P} : \mathcal{F} \to [0,1]$ satisfying:
+  \begin{itemize}
+    \item $\mathbb{P}(\Omega) = 1$,
+    \item if $A, B \in \mathcal{F}$ are disjoint, then $\mathbb{P}(A \cup B) = \mathbb{P}(A) + \mathbb{P}(B)$.
+  \end{itemize}
+\end{definition}
+
+\begin{definition}[Finite probability space]\label{def:FiniteProbabilitySpace}
+  \lean{Probability.FiniteProbabilitySpace}
+  \leanok{}
+  \uses{def:SampleSpace, def:EventSpace, def:ProbabilityMeasure}
+  A \emph{finite probability space} is a triple $(\Omega, \mathcal{A}, \mathbb{P})$ where $\Omega$ is a sample space with finitely many outcomes, $\mathcal{A}$ is an event space of subsets of $\Omega$, and $\mathbb{P}$ is a probability measure on $\mathcal{A}$.
+\end{definition}

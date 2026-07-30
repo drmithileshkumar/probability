@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Probability Spaces</title>
+<link rel="prev" href="ch-FiniteProbabilitySpaces.html" title="Finite Probability Spaces" />
+<link rel="up" href="index.html" title="Probability" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Probability</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="ch-FiniteProbabilitySpaces.html"><span class="toc_ref">1</span> <span class="toc_entry">Finite Probability Spaces</span></a>
+ </li>
+<li class=" active current">
+  <a href="ch-ProbabilitySpaces.html"><span class="toc_ref">2</span> <span class="toc_entry">Probability Spaces</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="ch:ProbabilitySpaces">2 Probability Spaces</h1>
+
+<p>We now turn to the general setting, where the sample space \(\Omega \) may be infinite. An algebra of subsets (Definition&#160;??) is no longer enough: closure under finite unions does not guarantee closure under the countable unions needed to form events such as "some outcome eventually occurs." For this we need the stronger notion of a σ-algebra. </p>
+<div class="definition_thmwrapper theorem-style-definition" id="def:SigmaAlgebra">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">9</span>
+    <span class="definition_thmtitle">σ-algebra</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-ProbabilitySpaces.html#def:SigmaAlgebra">#</a>
+    
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="http://localhost:8001/find/#doc/Probability.IsSigmaAlgebra" class="lean_decl">Probability.IsSigmaAlgebra</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    A <em>σ-algebra</em> \(\mathcal{F}\) on a sample space \(\Omega \) is a collection of subsets of \(\Omega \) satisfying: </p>
+<ul class="itemize">
+  <li><p>\(\Omega \in \mathcal{F}\), </p>
+</li>
+  <li><p>if \(A \in \mathcal{F}\) then \(\Omega \setminus A \in \mathcal{F}\), </p>
+</li>
+  <li><p>if \(A_1, A_2, \dots \) is a countable sequence of sets in \(\mathcal{F}\), then \(\bigcup _{n=1}^\infty A_n \in \mathcal{F}\). </p>
+</li>
+</ul>
+<p> The sets in \(\mathcal{F}\) are called <em>events</em>. Every σ-algebra is in particular an algebra of subsets, and when \(\Omega \) is finite the two notions coincide. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:GeneratingSetOfEvents">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">10</span>
+    <span class="definition_thmtitle">Generating set of events</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-ProbabilitySpaces.html#def:GeneratingSetOfEvents">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="ch-ProbabilitySpaces.html#def:SigmaAlgebra">Definition 9</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>  A <em>generating set of events</em> for a σ-algebra \(\mathcal{F}\) on \(\Omega \) is a collection \(\mathcal{G} \subseteq \mathcal{P}(\Omega )\) such that: </p>
+<ul class="itemize">
+  <li><p>\(\mathcal{G} \subseteq \mathcal{F}\), </p>
+</li>
+  <li><p>\(\mathcal{F}\) is the smallest σ-algebra containing \(\mathcal{G}\), </p>
+</li>
+  <li><p>equivalently, if \(\mathcal{H}\) is any σ-algebra on \(\Omega \) with \(\mathcal{G} \subseteq \mathcal{H}\), then \(\mathcal{F} \subseteq \mathcal{H}\). </p>
+</li>
+</ul>
+<p> We say that \(\mathcal{F}\) is <em>generated by</em> \(\mathcal{G}\) and write \(\mathcal{F} = \sigma (\mathcal{G})\). </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="def:ProbabilitySpace">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">11</span>
+    <span class="definition_thmtitle">Probability space</span>
+    <div class="thm_header_extras">
+
+    
+    ✓
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-ProbabilitySpaces.html#def:ProbabilitySpace">#</a>
+    
+    
+    <button class="modal"><svg  class="icon icon-mindmap "><use xlink:href="symbol-defs.svg#icon-mindmap"></use></svg>
+</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Uses</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="ch-FiniteProbabilitySpaces.html#def:SampleSpace">Definition 1</a></li>
+          
+          <li><a href="ch-ProbabilitySpaces.html#def:SigmaAlgebra">Definition 9</a></li>
+          
+          <li><a href="ch-FiniteProbabilitySpaces.html#def:ProbabilityMeasure">Definition 7</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+    
+    <button class="modal lean">L∃∀N</button>
+        <div class="modal-container">
+      <div class="modal-content">
+        <header>
+          <h1>Lean declarations</h1>
+          <button class="closebtn"><svg  class="icon icon-cross "><use xlink:href="symbol-defs.svg#icon-cross"></use></svg>
+</button>
+        </header>
+        
+        <ul class="uses">
+          
+          <li><a href="http://localhost:8001/find/#doc/Probability.ProbabilitySpace" class="lean_decl">Probability.ProbabilitySpace</a></li>
+          
+        </ul>
+    
+      </div>
+    </div>
+
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>    A <em>probability space</em> is a triple \((\Omega , \mathcal{F}, \mathbb {P})\) where \(\Omega \) is the sample space, \(\mathcal{F}\) is a σ-algebra of subsets of \(\Omega \), and \(\mathbb {P}\) is a probability measure on \(\mathcal{F}\). </p>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="ch-FiniteProbabilitySpaces.html" title="Finite Probability Spaces"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Probability"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>
