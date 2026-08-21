@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script>
+  MathJax = { 
+    tex: {
+		    inlineMath: [['$','$'], ['\\(','\\)']]
+	} }
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+</script>
+<meta name="generator" content="plasTeX" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Conditional Probability</title>
+<link rel="next" href="ch-random.html" title="Random Variables" />
+<link rel="prev" href="ch-ProbabilitySpaces.html" title="Probability Spaces" />
+<link rel="up" href="index.html" title="Probability" />
+<link rel="stylesheet" href="styles/theme-white.css" />
+<link rel="stylesheet" href="styles/amsthm.css" />
+<link rel="stylesheet" href="styles/showmore.css" />
+<link rel="stylesheet" href="styles/blueprint.css" />
+<link rel="stylesheet" href="styles/extra_styles.css" />
+</head>
+
+<body>
+<header>
+<svg  id="toc-toggle" class="icon icon-list-numbered "><use xlink:href="symbol-defs.svg#icon-list-numbered"></use></svg>
+<h1 id="doc_title"><a href="index.html">Probability</a></h1>
+</header>
+
+<div class="wrapper">
+<nav class="toc">
+<ul class="sub-toc-0">
+<li class="">
+  <a href="ch-FiniteProbabilitySpaces.html"><span class="toc_ref">1</span> <span class="toc_entry">Finite Probability Spaces</span></a>
+ </li>
+<li class="">
+  <a href="ch-ProbabilitySpaces.html"><span class="toc_ref">2</span> <span class="toc_entry">Probability Spaces</span></a>
+ </li>
+<li class=" active current">
+  <a href="ch-conditional.html"><span class="toc_ref">3</span> <span class="toc_entry">Conditional Probability</span></a>
+  <span class="expand-toc">▼</span>
+  <ul class="sub-toc-1 active">
+     <li class="">
+  <a href="ch-conditional.html#a0000000004"><span class="toc_ref">3.1</span> <span class="toc_entry">Partitions</span></a>
+ </li>
+<li class="">
+  <a href="ch-conditional.html#a0000000005"><span class="toc_ref">3.2</span> <span class="toc_entry">Independent events</span></a>
+ </li>
+<li class="">
+  <a href="ch-conditional.html#a0000000006"><span class="toc_ref">3.3</span> <span class="toc_entry">Bayes’ Theorem</span></a>
+ </li>
+
+  </ul>
+ </li>
+<li class="">
+  <a href="ch-random.html"><span class="toc_ref">4</span> <span class="toc_entry">Random Variables</span></a>
+ </li>
+<li class="">
+  <a href="ch-distributions.html"><span class="toc_ref">5</span> <span class="toc_entry">Distributions</span></a>
+ </li>
+<li class="">
+  <a href="ch-limit.html"><span class="toc_ref">6</span> <span class="toc_entry">Limit theorems</span></a>
+ </li>
+<li class="">
+  <a href="ch-statistics.html"><span class="toc_ref">7</span> <span class="toc_entry">Basic Statistics</span></a>
+ </li>
+<li class="">
+  <a href="ch-processes.html"><span class="toc_ref">8</span> <span class="toc_entry">Stochastic Processes</span></a>
+ </li>
+<li ><a href="dep_graph_document.html">Dependency graph</a></li>
+</ul>
+</nav>
+
+<div class="content">
+<div class="content-wrapper">
+
+
+<div class="main-text">
+<h1 id="ch:conditional">3 Conditional Probability</h1>
+
+<p>Suppose that we learn that an event \(B\) has occurred and that we wish to compute the probability of another event \(A\) taking into account that we know that \(B\) has occurred. The new probability of \(A\) is called the <em>conditional probability of the event </em> \(A\) <em>given the event </em> \(B\) and is denoted by \(P(A|B)\). </p>
+<div class="definition_thmwrapper theorem-style-definition" id="a0000000007">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">12</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-conditional.html#a0000000007">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>Assuming that \(P(B) {\gt} 0\), the conditional probability of \(A\) given \(B\) is defined as follows: </p>
+<div class="displaymath" id="a0000000008">
+  \[  P(A|B) = \frac{P(A\cap B)}{P(B)}  \]
+</div>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="a0000000009">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">13</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-conditional.html#a0000000009">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>Suppose that \(A_1, A_2, \ldots , A_n\) are events such that \(P(A_1\cap A_2\cap \ldots \cap A_n) {\gt} 0\). Then, </p>
+<div class="displaymath" id="a0000000010">
+  \[  P(A_1\cap A_2\cap \ldots \cap A_n) = P(A_1)P(A_2|A_1)P(A_3|A_1\cap A_2)\ldots P(A_n|A_1\cap A_2\cap \ldots \cap A_{n-1})  \]
+</div>
+
+  </div>
+</div>
+<h1 id="a0000000004">3.1 Partitions</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="a0000000011">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">14</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-conditional.html#a0000000011">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>Let \(\Omega \) be the sample space of some experiment. A collection of events \(B_1, B_2, \ldots , B_n\) is said to form a <em>partition</em> of \(\Omega \) if the following conditions are satisfied: </p>
+<ol class="enumerate">
+  <li><p>\(B_i\cap B_j = \emptyset \) for all \(i\neq j\) (the events are mutually exclusive) </p>
+</li>
+  <li><p>\(\bigcup _{i=1}^n B_i = \Omega \) (the events are collectively exhaustive) </p>
+</li>
+</ol>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="a0000000012">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">15</span>
+    <span class="theorem_thmtitle">The Law of Total Probability</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-conditional.html#a0000000012">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p> Let \(B_1, B_2, \ldots , B_n\) be a partition of the sample space \(\Omega \). Then, for any event \(A\), </p>
+<div class="displaymath" id="a0000000013">
+  \[  P(A) = \sum _{i=1}^n P(A|B_i)P(B_i)  \]
+</div>
+
+  </div>
+</div>
+<h1 id="a0000000005">3.2 Independent events</h1>
+<div class="definition_thmwrapper theorem-style-definition" id="a0000000014">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">16</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-conditional.html#a0000000014">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p>Two events \(A\) and \(B\) are said to be <em>independent</em> if and only if </p>
+<div class="displaymath" id="a0000000015">
+  \[  P(A\cap B) = P(A)P(B)  \]
+</div>
+<p> If this condition is not satisfied, the events are said to be <em>dependent</em>. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="a0000000016">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">17</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-conditional.html#a0000000016">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>If \(A\) and \(B\) are independent events, then \(A\) and \(B^c\) are also independent. </p>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="a0000000017">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">18</span>
+    <span class="definition_thmtitle">Mutual Independence</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-conditional.html#a0000000017">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p> A collection of events \(A_1, A_2, \ldots , A_n\) is said to be <em>mutually independent</em> if for every subset \(\{ i_1, i_2, \ldots , i_k\}  \subseteq \{ 1, 2, \ldots , n\} \), </p>
+<div class="displaymath" id="a0000000018">
+  \[  P(A_{i_1}\cap A_{i_2}\cap \ldots \cap A_{i_k}) = P(A_{i_1})P(A_{i_2})\ldots P(A_{i_k})  \]
+</div>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="a0000000019">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">19</span>
+    <span class="definition_thmtitle">Pairwise Independence</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-conditional.html#a0000000019">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p> A collection of events \(A_1, A_2, \ldots , A_n\) is said to be <em>pairwise independent</em> if for every pair of events \(A_i\) and \(A_j\) with \(i\neq j\), </p>
+<div class="displaymath" id="a0000000020">
+  \[  P(A_i\cap A_j) = P(A_i)P(A_j)  \]
+</div>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="a0000000021">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">20</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-conditional.html#a0000000021">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p>If a collection of events \(A_1, A_2, \ldots , A_n\) is mutually independent, then it is also pairwise independent. However, the converse is not necessarily true. </p>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="a0000000022">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">21</span>
+    <span class="theorem_thmtitle">Conditional Probability and Independence</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-conditional.html#a0000000022">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p> Let \(A_1, \ldots , A_k\) be events such that \(P(A_1\cap A_2\cap \ldots \cap A_k) {\gt} 0\). Then, the events \(A_1, \ldots , A_k\) are independent if and only if for every two disjoint subsets \(I\) and \(J\) of \(\{ 1, 2, \ldots , k\} \), </p>
+<div class="displaymath" id="a0000000023">
+  \[  P\left(\bigcap _{i\in I} A_i \Big| \cap _{j\in J} A_j\right) = P\left(\bigcap _{i\in I} A_i\right)  \]
+</div>
+
+  </div>
+</div>
+<div class="definition_thmwrapper theorem-style-definition" id="a0000000024">
+  <div class="definition_thmheading">
+    <span class="definition_thmcaption">
+    Definition
+    </span>
+    <span class="definition_thmlabel">22</span>
+    <span class="definition_thmtitle">Conditional Independence</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-conditional.html#a0000000024">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="definition_thmcontent">
+  <p> We say that events \(A_1, \ldots , A_k\) are <em>conditionally independent</em> given an event \(B\) if for every subcollection of events \(A_{i_1}, A_{i_2}, \ldots , A_{i_m}\), we have </p>
+<div class="displaymath" id="a0000000025">
+  \[  P(A_{i_1}\cap A_{i_2}\cap \ldots \cap A_{i_m}|B) = P(A_{i_1}|B)P(A_{i_2}|B)\ldots P(A_{i_m}|B)  \]
+</div>
+
+  </div>
+</div>
+<div class="theorem_thmwrapper theorem-style-plain" id="a0000000026">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">23</span>
+    <span class="theorem_thmtitle">Conditional Independence</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-conditional.html#a0000000026">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p> Let \(A_1, \ldots , A_k\) be events such that \(P(A_1\cap A_2\cap \ldots \cap A_k) {\gt} 0\). Then, the events \(A_1, \ldots , A_k\) are said to be <em>conditionally independent</em> given an event \(B\) if for every two disjoint subsets \(I\) and \(J\) of \(\{ 1, 2, \ldots , k\} \), </p>
+<div class="displaymath" id="a0000000027">
+  \[  P\left(\bigcap _{i\in I} A_i \Big| B\cap \bigcap _{j\in J} A_j\right) = P\left(\bigcap _{i\in I} A_i \Big| B\right)  \]
+</div>
+
+  </div>
+</div>
+<h1 id="a0000000006">3.3 Bayes’ Theorem</h1>
+<div class="theorem_thmwrapper theorem-style-plain" id="a0000000028">
+  <div class="theorem_thmheading">
+    <span class="theorem_thmcaption">
+    Theorem
+    </span>
+    <span class="theorem_thmlabel">24</span>
+    <span class="theorem_thmtitle">Bayes’ Theorem</span>
+    <div class="thm_header_extras">
+
+        </div>
+    <div class="thm_header_hidden_extras">
+
+    <a class="icon proof" href="ch-conditional.html#a0000000028">#</a>
+    
+    
+    
+        </div>
+  </div>
+  <div class="theorem_thmcontent">
+  <p> Let \(B_1, B_2, \ldots , B_n\) be a partition of the sample space \(\Omega \). Then, for any event \(A\) such that \(P(A) {\gt} 0\), </p>
+<div class="displaymath" id="a0000000029">
+  \[  P(B_i|A) = \frac{P(A|B_i)P(B_i)}{\sum _{j=1}^n P(A|B_j)P(B_j)}  \]
+</div>
+
+  </div>
+</div>
+
+</div> <!--main-text -->
+</div> <!-- content-wrapper -->
+</div> <!-- content -->
+</div> <!-- wrapper -->
+
+<nav class="prev_up_next">
+  <svg  id="showmore-minus" class="icon icon-eye-minus showmore"><use xlink:href="symbol-defs.svg#icon-eye-minus"></use></svg>
+
+  <svg  id="showmore-plus" class="icon icon-eye-plus showmore"><use xlink:href="symbol-defs.svg#icon-eye-plus"></use></svg>
+
+  <a href="ch-ProbabilitySpaces.html" title="Probability Spaces"><svg  class="icon icon-arrow-left "><use xlink:href="symbol-defs.svg#icon-arrow-left"></use></svg>
+</a>
+  <a href="index.html" title="Probability"><svg  class="icon icon-arrow-up "><use xlink:href="symbol-defs.svg#icon-arrow-up"></use></svg>
+</a>
+  <a href="ch-random.html" title="Random Variables"><svg  class="icon icon-arrow-right "><use xlink:href="symbol-defs.svg#icon-arrow-right"></use></svg>
+</a>
+</nav>
+
+<script type="text/javascript" src="js/jquery.min.js"></script>
+<script type="text/javascript" src="js/plastex.js"></script>
+<script type="text/javascript" src="js/svgxuse.js"></script>
+<script type="text/javascript" src="js/js.cookie.min.js"></script>
+<script type="text/javascript" src="js/showmore.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+\chapter{Conditional Probability}\label{ch:conditional}
+
+Suppose that we learn that an event $B$ has occurred and that we wish to compute the probability of another event $A$ taking into account that we know that $B$ has occurred. The new probability of $A$ is called the \emph{conditional probability of the event } $A$ \emph{given the event } $B$ and is denoted by $P(A|B)$. 
+\begin{definition}
+    Assuming that $P(B) > 0$, the conditional probability of $A$ given $B$ is defined as follows:
+    \[
+        P(A|B) = \frac{P(A\cap B)}{P(B)}
+    \]
+\end{definition}
+
+\begin{theorem}
+    Suppose that $A_1, A_2, \ldots, A_n$ are events such that $P(A_1\cap A_2\cap \ldots \cap A_n) > 0$. Then,
+    \[
+        P(A_1\cap A_2\cap \ldots \cap A_n) = P(A_1)P(A_2|A_1)P(A_3|A_1\cap A_2)\ldots P(A_n|A_1\cap A_2\cap \ldots \cap A_{n-1})
+    \]
+\end{theorem}
+
+\section{Partitions}
+
+\begin{definition}
+    Let $\Omega$ be the sample space of some experiment. A collection of events $B_1, B_2, \ldots, B_n$ is said to form a \emph{partition} of $\Omega$ if the following conditions are satisfied:
+    \begin{enumerate}
+        \item $B_i\cap B_j = \emptyset$ for all $i\neq j$ (the events are mutually exclusive)
+        \item $\bigcup_{i=1}^n B_i = \Omega$ (the events are collectively exhaustive)
+    \end{enumerate}
+\end{definition}
+
+\begin{theorem}[The Law of Total Probability]
+    Let $B_1, B_2, \ldots, B_n$ be a partition of the sample space $\Omega$. Then, for any event $A$,
+    \[
+        P(A) = \sum_{i=1}^n P(A|B_i)P(B_i)
+    \]
+\end{theorem}
+
+\section{Independent events}
+
+\begin{definition}
+    Two events $A$ and $B$ are said to be \emph{independent} if and only if
+    \[
+        P(A\cap B) = P(A)P(B)
+    \]
+    If this condition is not satisfied, the events are said to be \emph{dependent}.
+\end{definition}
+
+\begin{theorem}
+    If $A$ and $B$ are independent events, then $A$ and $B^c$ are also independent.
+\end{theorem}
+
+\begin{definition}[Mutual Independence]
+    A collection of events $A_1, A_2, \ldots, A_n$ is said to be \emph{mutually independent} if for every subset $\{i_1, i_2, \ldots, i_k\} \subseteq \{1, 2, \ldots, n\}$,
+    \[
+        P(A_{i_1}\cap A_{i_2}\cap \ldots \cap A_{i_k}) = P(A_{i_1})P(A_{i_2})\ldots P(A_{i_k})
+    \]
+\end{definition}
+
+\begin{definition}[Pairwise Independence]
+    A collection of events $A_1, A_2, \ldots, A_n$ is said to be \emph{pairwise independent} if for every pair of events $A_i$ and $A_j$ with $i\neq j$,
+    \[
+        P(A_i\cap A_j) = P(A_i)P(A_j)
+    \]
+\end{definition}
+
+\begin{theorem}
+    If a collection of events $A_1, A_2, \ldots, A_n$ is mutually independent, then it is also pairwise independent. However, the converse is not necessarily true.
+\end{theorem}
+
+\begin{theorem}[Conditional Probability and Independence]
+    Let $A_1, \ldots, A_k$ be events such that $P(A_1\cap A_2\cap \ldots \cap A_k) > 0$. Then, the events $A_1, \ldots, A_k$ are independent if and only if for every two disjoint subsets $I$ and $J$ of $\{1, 2, \ldots, k\}$,
+    \[
+        P\left(\bigcap_{i\in I} A_i \Big| \cap_{j\in J} A_j\right) = P\left(\bigcap_{i\in I} A_i\right)
+    \]
+\end{theorem}
+
+\begin{definition}[Conditional Independence]
+    We say that events $A_1, \ldots, A_k$ are \emph{conditionally independent} given an event $B$ if for every subcollection of events $A_{i_1}, A_{i_2}, \ldots, A_{i_m}$, we have
+    \[
+        P(A_{i_1}\cap A_{i_2}\cap \ldots \cap A_{i_m}|B) = P(A_{i_1}|B)P(A_{i_2}|B)\ldots P(A_{i_m}|B)
+    \]
+\end{definition}
+
+\begin{theorem}[Conditional Independence]
+    Let $A_1, \ldots, A_k$ be events such that $P(A_1\cap A_2\cap \ldots \cap A_k) > 0$. Then, the events $A_1, \ldots, A_k$ are said to be \emph{conditionally independent} given an event $B$ if for every two disjoint subsets $I$ and $J$ of $\{1, 2, \ldots, k\}$,
+    \[
+        P\left(\bigcap_{i\in I} A_i \Big| B\cap \bigcap_{j\in J} A_j\right) = P\left(\bigcap_{i\in I} A_i \Big| B\right)
+    \]
+    
+\end{theorem}
+
+\section{Bayes' Theorem}
+
+\begin{theorem}[Bayes' Theorem]
+    Let $B_1, B_2, \ldots, B_n$ be a partition of the sample space $\Omega$. Then, for any event $A$ such that $P(A) > 0$,
+    \[
+        P(B_i|A) = \frac{P(A|B_i)P(B_i)}{\sum_{j=1}^n P(A|B_j)P(B_j)}
+    \]
+\end{theorem}

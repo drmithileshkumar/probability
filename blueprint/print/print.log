@@ -1,4 +1,4 @@
-This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025/Debian) (preloaded format=xelatex 2026.6.1)  30 JUL 2026 11:48
+This is XeTeX, Version 3.141592653-2.6-0.999997 (TeX Live 2025/Debian) (preloaded format=xelatex 2026.5.20)  21 AUG 2026 16:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -616,7 +616,7 @@ t line 194.
 (./macros/common.tex
 \c@theorem=\count330
 ) (./macros/print.tex)
-(/home/quantum/Documents/Lean/probability/blueprint/print/print.aux)
+(/home/quantum/Documents/GitHub/probability/blueprint/print/print.aux)
 \openout1 = `print.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 30.
@@ -705,8 +705,8 @@ Package color Info: Driver file: xetex.def on input line 149.
 (/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
 Package hyperref Info: Link coloring ON on input line 30.
 
-(/home/quantum/Documents/Lean/probability/blueprint/print/print.out)
-(/home/quantum/Documents/Lean/probability/blueprint/print/print.out)
+(/home/quantum/Documents/GitHub/probability/blueprint/print/print.out)
+(/home/quantum/Documents/GitHub/probability/blueprint/print/print.out)
 \@outlinefile=\write3
 \openout3 = `print.out'.
 
@@ -964,9 +964,39 @@ Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:mapping=t
 ex-text;!
 Missing character: There is no σ (U+03C3) in font [lmroman10-regular]:mapping=t
 ex-text;!
-)) [5
+) (./chapters/conditional.tex [5
 
-] (/home/quantum/Documents/Lean/probability/blueprint/print/print.aux)
+] [6
+
+]
+Chapter 3.
+
+Overfull \hbox (8.36383pt too wide) in paragraph at lines 21--22
+[][]\TU/lmr/bx/n/10 Definition 14. []\TU/lmr/m/n/10 Let $[]$ be the sample spac
+e of some experiment. A collection of events $[][][] [][][] [] [] [][]$
+ []
+
+[7]) (./chapters/random.tex [8]
+Chapter 4.
+) (./chapters/distributions.tex [9
+
+] [10
+
+]
+Chapter 5.
+) (./chapters/limit.tex [11] [12
+
+]
+Chapter 6.
+) (./chapters/statistics.tex [13] [14
+
+]
+Chapter 7.
+) (./chapters/processes.tex [15] [16
+
+]
+Chapter 8.
+)) [17] (/home/quantum/Documents/GitHub/probability/blueprint/print/print.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -979,16 +1009,16 @@ LaTeX Warning: There were undefined references.
 LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
 Package rerunfilecheck Info: File `print.out' has not changed.
-(rerunfilecheck)             Checksum: F7282C103FEC1D9ED903D146FE634FE0;310.
+(rerunfilecheck)             Checksum: E70CFD196AA5A5C5B958149615199CDB;1473.
  ) 
 Here is how much of TeX's memory you used:
- 16707 strings out of 468173
- 306886 string characters out of 5435521
- 917753 words of memory out of 5000000
- 45231 multiletter control sequences out of 15000+600000
- 633068 words of font info for 86 fonts, out of 8000000 for 9000
+ 16756 strings out of 468173
+ 308043 string characters out of 5435520
+ 919752 words of memory out of 5000000
+ 45260 multiletter control sequences out of 15000+600000
+ 633084 words of font info for 88 fonts, out of 8000000 for 9000
  1348 hyphenation exceptions out of 8191
  90i,6n,107p,542b,498s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on /home/quantum/Documents/Lean/probability/blueprint/print/prin
-t.pdf (5 pages).
+Output written on /home/quantum/Documents/GitHub/probability/blueprint/print/pr
+int.pdf (17 pages).
